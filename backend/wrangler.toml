@@ -40,7 +40,7 @@ directory = "../dist/web"
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "weather-alerts-preview"
-database_id = "REPLACE_WITH_PREVIEW_ID"
+database_id = "44d79c41-6806-4137-8bd6-8ca43a9b7d6a"
 migrations_dir = "migrations"
 [env.preview.triggers]
 crons = ["17 * * * *"]          # add "* * * * *" only when monitoring tests are approved

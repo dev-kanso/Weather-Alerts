@@ -6,3 +6,8 @@ __pycache__/
 .env
 *.pem
 dist/
+
+# Census location data (downloaded and generated)
+census-downloads/
+census-extracted/
+census-out/
