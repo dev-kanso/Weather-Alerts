@@ -47,7 +47,7 @@ test('status: forecast alerts are not vouched for when evaluation never succeede
   const s = setup(), token = await s.join();
   // Fail only the evaluation query, after forecasts have been stored.
   const prepare = s.DB.prepare;
-  s.DB.prepare = sql => { if (/SELECT \* FROM alert_events/.test(sql)) throw new Error('boom'); return prepare(sql); };
+  s.DB.prepare = sql => { if (/FROM alert_events/.test(sql)) throw new Error('boom'); return prepare(sql); };
   for (let i = 0; i < 2; i++) { await assert.rejects(runMonitor(s.env, { fetch: s.nws.fetch, now: () => s.clock.t })); s.clock.t += 90; }
   s.DB.prepare = prepare;
   const { body } = await s.call('GET', '/api/status', token);

@@ -247,7 +247,9 @@ export async function loadForEvaluation(db) {
             WHERE l.${ACTIVE} AND ${MINE}
             GROUP BY l.place_id, a.id`),
     q(db, `SELECT place_id, metric, date, value, issued_at, fetched_at FROM forecast_events WHERE ${ACTIVE}`),
-    q(db, 'SELECT * FROM alert_events'),
+    q(db, `SELECT e.* FROM alert_events e
+       JOIN subscriptions s ON s.id = e.subscription_id
+       WHERE s.status = 'active'`),
   ]);
   return { subs: subs.results, messages: messages.results, readings: readings.results, events: events.results };
 }

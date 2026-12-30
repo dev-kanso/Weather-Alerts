@@ -67,3 +67,28 @@ test('official: new, repeat, missing data, cancel, expiry, lost lock', async () 
   await data.cleanup(e.DB, NOW + 40 * 86400);
   assert.deepEqual(e.log(), []);
 });
+test('evaluation loads events only for active subscriptions', async () => {
+  const s = setup();
+
+  // Create a second subscription, then deactivate it.
+  s.x(
+    "INSERT INTO subscriptions VALUES ('inactive','t2','e2','x','p:1000000',?,'active',?,?)",
+    JSON.stringify(prefs), NOW - 999, NOW - 999
+  );
+  s.x("UPDATE subscriptions SET status = 'pending' WHERE id = 'inactive'");
+  // Give both subscriptions an existing resolved event.
+  for (const id of ['s', 'inactive']) {
+    s.x(`INSERT INTO alert_events
+      (subscription_id,event_id,place_id,source,state,revision,notified,record,updated_at,closed_at)
+      VALUES (?, 'test-event', 'p:1000000', 'app_forecast', 'resolved', 1, 0, '{}', ?, ?)`,
+      id, NOW, NOW
+    );
+  }
+
+  const loaded = await data.loadForEvaluation(s.DB);
+
+  assert.deepEqual(
+    loaded.events.map(e => e.subscription_id),
+    ['s']
+  );
+});
