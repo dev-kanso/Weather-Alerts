@@ -1,0 +1,6 @@
+USPS|GEOID|NAME|INTPTLAT|INTPTLONG
+IL|1772000|Springfield city|39.79|-89.64
+MA|2567000|Springfield city|42.11|-72.54
+CA|0653000|Oakland city|37.80|-122.22
+TX|4805000|Austin city|30.30|-97.75
+PR|7200000|Excluded zona urbana|18.40|-66.00

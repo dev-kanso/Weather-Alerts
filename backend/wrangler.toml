@@ -1,0 +1,80 @@
+# Nothing here has been created or deployed. See docs/ENVIRONMENT_CONFIGURATION.md.
+# Top level = LOCAL DEVELOPMENT only. Always deploy with --env preview or --env production.
+# Environments do NOT inherit vars or D1 bindings, so each one repeats them.
+name = "weather-alerts-dev"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false            # version preview URLs would reach the real database
+
+[assets]
+directory = "../web"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "weather-alerts-dev"
+database_id = "local-only"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["* * * * *", "17 * * * *"]   # monitor (does nothing unless enabled), hourly cleanup
+
+[observability]
+enabled = false
+
+[vars]
+REGISTRATION_OPEN = "0"
+MONITORING_ENABLED = "0"
+NWS_CONTACT = ""
+WEB_ORIGIN = ""
+PUSH_ENABLED = "0"
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = ""
+
+# ---------------- preview (test) ----------------
+[env.preview]
+name = "weather-alerts-preview"
+workers_dev = true
+[env.preview.assets]
+directory = "../dist/web"
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "weather-alerts-preview"
+database_id = "REPLACE_WITH_PREVIEW_ID"
+migrations_dir = "migrations"
+[env.preview.triggers]
+crons = ["17 * * * *"]          # add "* * * * *" only when monitoring tests are approved
+[env.preview.secrets]
+required = ["DATA_KEY"]         # add "VAPID_PRIVATE_KEY" before PUSH_ENABLED = "1"
+[env.preview.vars]
+REGISTRATION_OPEN = "0"
+MONITORING_ENABLED = "0"
+NWS_CONTACT = ""
+WEB_ORIGIN = ""
+PUSH_ENABLED = "0"
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = ""
+
+# ---------------- production ----------------
+[env.production]
+name = "weather-alerts"
+workers_dev = true
+[env.production.assets]
+directory = "../dist/web"
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "weather-alerts"
+database_id = "REPLACE_WITH_PRODUCTION_ID"
+migrations_dir = "migrations"
+[env.production.triggers]
+crons = ["* * * * *", "17 * * * *"]   # the hourly cleanup enforces the retention promises
+[env.production.secrets]
+required = ["DATA_KEY"]
+[env.production.vars]
+REGISTRATION_OPEN = "0"         # keep closed until launch is approved
+MONITORING_ENABLED = "0"        # "1" makes real NWS requests; needs owner approval
+NWS_CONTACT = ""                # email or https address sent to NWS
+WEB_ORIGIN = ""
+PUSH_ENABLED = "0"              # "1" sends real push messages; needs owner approval
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = ""

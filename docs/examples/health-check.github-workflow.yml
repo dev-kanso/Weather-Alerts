@@ -1,0 +1,22 @@
+# EXAMPLE ONLY. Inactive here. It runs only if copied to .github/workflows/ and pushed,
+# which needs the owner's approval. Never run or tested on GitHub.
+# Set the repository variable SITE_URL to the site address. No secrets are needed.
+name: health-check
+on:
+  schedule:
+    - cron: '37 */3 * * *'   # every 3 hours, away from the busy start of the hour
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        # Two tries, so one brief gap does not send an email.
+        run: |
+          python3 scripts/check_health.py "$SITE_URL" --expect-monitoring ||
+            { sleep 180; python3 scripts/check_health.py "$SITE_URL" --expect-monitoring; }

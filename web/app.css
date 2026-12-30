@@ -1,0 +1,21 @@
+:root{color-scheme:light dark;--bg:#f3f6f8;--card:#fff;--ink:#14232e;--mute:#47606f;--act:#075985;--on:#fff;--off:#a4330f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a22;--card:#182630;--ink:#e8f0f4;--mute:#a9bfcc;--act:#7cc8f0;--on:#08202e;--off:#ffb08f}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:34rem;padding:1rem;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:1.75rem;line-height:1.2}h2{font-size:1.2rem;margin-top:1.75rem}a{color:var(--act)}
+a,summary{display:inline-block;min-height:44px;padding:.6rem 0}
+.skip{position:absolute;left:-999px}.skip:focus{position:static}
+.mock,.notice{border-left:6px solid var(--off);background:var(--card);padding:.75rem}
+button,.btn,input,select{font:inherit;min-height:44px;border-radius:6px;border:2px solid var(--mute);padding:.4rem .7rem;background:var(--card);color:var(--ink);max-width:100%}
+button,.btn{display:inline-block;cursor:pointer;margin:.25rem .5rem .25rem 0;border-color:var(--act);text-decoration:none}
+.primary{background:var(--act);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--off);outline-offset:2px}
+label{display:block;margin:.6rem 0;min-height:44px}
+input[type=checkbox],input[type=radio]{min-height:0;width:1.4rem;height:1.4rem;margin-right:.5rem;vertical-align:middle}
+input[type=number]{width:6.5rem}[aria-invalid=true]{border-color:var(--off)}
+fieldset{border:0;border-top:1px solid var(--mute);margin:0;padding:.25rem 0}
+.alert details p{white-space:pre-line}.sub{margin-left:2rem}.err{color:var(--off);font-weight:700}
+/* Official alerts have a solid frame; forecast estimates a dashed one. */
+.alert{background:var(--card);padding:.25rem 1rem;margin:.75rem 0;border:3px solid var(--ink)}
+.alert.forecast{border:3px dashed var(--mute)}
+footer{margin-top:2rem;color:var(--mute);font-size:.9rem}
